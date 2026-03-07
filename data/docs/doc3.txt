@@ -1,0 +1,1 @@
+MLOps includes model deployment, monitoring, versioning, and governance. Evaluation and observability are critical for production AI systems.

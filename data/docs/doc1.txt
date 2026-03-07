@@ -1,0 +1,1 @@
+IBM Cloud provides Infrastructure as a Service (IaaS), Platform as a Service (PaaS), and Software as a Service (SaaS). It supports hybrid cloud environments for enterprises.
