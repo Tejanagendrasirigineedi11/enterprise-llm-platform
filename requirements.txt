@@ -4,11 +4,15 @@ sentence-transformers
 faiss-cpu
 fastapi
 uvicorn
+<<<<<<< HEAD
 python-multipart
+=======
+>>>>>>> c56bc468bffac61b560bdb9ff89c97d9dde99892
 streamlit
 pandas
 matplotlib
 rouge-score
+<<<<<<< HEAD
 numpy
 pypdf
 peft
@@ -18,3 +22,6 @@ boto3
 pdfplumber
 pdf2image
 pytesseract
+=======
+numpy
+>>>>>>> c56bc468bffac61b560bdb9ff89c97d9dde99892

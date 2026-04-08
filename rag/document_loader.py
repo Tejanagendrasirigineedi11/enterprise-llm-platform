@@ -1,6 +1,7 @@
 from pypdf import PdfReader
 
 def load_pdf(file_path):
+<<<<<<< HEAD
     """
     Extract text from a PDF file.
     First tries pypdf (works for text-based PDFs).
@@ -49,6 +50,15 @@ def load_pdf(file_path):
 
     # All methods failed
     return ""
+=======
+    reader = PdfReader(file_path)
+    text = ""
+    
+    for page in reader.pages:
+        text += page.extract_text()
+    
+    return text
+>>>>>>> c56bc468bffac61b560bdb9ff89c97d9dde99892
 
 
 def load_txt(file_path):

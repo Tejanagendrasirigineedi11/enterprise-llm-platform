@@ -14,8 +14,13 @@ spec:
     spec:
       containers:
         - name: dashboard
+<<<<<<< HEAD
           image: tejanagendra/enterprise-llm:latest
           imagePullPolicy: Always
+=======
+          image: enterprise-llm:latest
+          imagePullPolicy: IfNotPresent
+>>>>>>> c56bc468bffac61b560bdb9ff89c97d9dde99892
           command: ["streamlit"]
           args: ["run", "dashboard/app.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
           env:

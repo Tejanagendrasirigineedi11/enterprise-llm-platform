@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import os
 import json
 from transformers import pipeline
@@ -20,10 +21,16 @@ def is_valid_model(path):
         return False
 
 
+=======
+from transformers import pipeline
+from rag.retriever import Retriever
+
+>>>>>>> c56bc468bffac61b560bdb9ff89c97d9dde99892
 class RAG:
 
     def __init__(self):
 
+<<<<<<< HEAD
         if is_valid_model(FINETUNED_MODEL_PATH):
             model_id = FINETUNED_MODEL_PATH
             print(f"Loading fine-tuned model from '{FINETUNED_MODEL_PATH}'...")
@@ -34,6 +41,13 @@ class RAG:
         self.llm = pipeline(
             "text-generation",
             model=model_id
+=======
+        print("Loading LLM...")
+
+        self.llm = pipeline(
+            "text-generation",
+            model="TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+>>>>>>> c56bc468bffac61b560bdb9ff89c97d9dde99892
         )
 
         self.retriever = Retriever()
@@ -41,6 +55,7 @@ class RAG:
 
     def ask(self, question):
 
+<<<<<<< HEAD
         docs = self.retriever.retrieve(question)
         context = "\n".join(docs) if docs else "No relevant documents found."
 
@@ -69,3 +84,31 @@ class RAG:
             answer = full_text[len(prompt):].strip()
 
         return answer
+=======
+        # Retrieve relevant document chunks
+        docs = self.retriever.retrieve(question)
+
+        context = "\n".join(docs)
+
+        # Build prompt
+        prompt = f"""
+Use the following context to answer the question.
+
+Context:
+{context}
+
+Question:
+{question}
+
+Answer:
+"""
+
+        result = self.llm(
+            prompt,
+            max_new_tokens=150,
+            temperature=0.7,
+            do_sample=True
+        )
+
+        return result[0]["generated_text"]
+>>>>>>> c56bc468bffac61b560bdb9ff89c97d9dde99892

@@ -27,11 +27,15 @@ jobs:
       run: |
         docker build -t tejanagendra/enterprise-llm:latest .
 
+<<<<<<< HEAD
     # --- DockerHub ---
+=======
+>>>>>>> c56bc468bffac61b560bdb9ff89c97d9dde99892
     - name: Login DockerHub
       run: |
         echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u ${{ secrets.DOCKER_USERNAME }} --password-stdin
 
+<<<<<<< HEAD
     - name: Push to DockerHub
       run: |
         docker push tejanagendra/enterprise-llm:latest
@@ -67,3 +71,8 @@ jobs:
           --service enterprise-llm-service \
           --force-new-deployment \
           --region us-east-1
+=======
+    - name: Push Docker Image
+      run: |
+        docker push tejanagendra/enterprise-llm:latest
+>>>>>>> c56bc468bffac61b560bdb9ff89c97d9dde99892

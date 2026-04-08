@@ -1,33 +1,54 @@
+<<<<<<< HEAD
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from pydantic import BaseModel
 from rag.pipeline import RAG
 from rag.document_loader import load_pdf, load_txt
+=======
+from fastapi import FastAPI
+from pydantic import BaseModel
+from rag.pipeline import RAG
+from fastapi import UploadFile, File
+from rag.document_loader import load_pdf
+>>>>>>> c56bc468bffac61b560bdb9ff89c97d9dde99892
 from rag.text_splitter import split_text
 from rag.embeddings import embed_text
 from rag.vector_store import add_vectors
 import os
+<<<<<<< HEAD
 
+=======
+>>>>>>> c56bc468bffac61b560bdb9ff89c97d9dde99892
 os.makedirs("documents", exist_ok=True)
 
 app = FastAPI(title="Enterprise LLM Platform")
 
 rag = RAG()
 
+<<<<<<< HEAD
 
 class Query(BaseModel):
     question: str
 
 
+=======
+class Query(BaseModel):
+    question: str
+
+>>>>>>> c56bc468bffac61b560bdb9ff89c97d9dde99892
 @app.get("/")
 def home():
     return {"message": "Enterprise LLM API running"}
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> c56bc468bffac61b560bdb9ff89c97d9dde99892
 @app.post("/ask")
 def ask(q: Query):
     result = rag.ask(q.question)
     return {"answer": result}
 
+<<<<<<< HEAD
 
 @app.post("/upload")
 async def upload_document(file: UploadFile = File(...)):
@@ -62,3 +83,16 @@ async def upload_document(file: UploadFile = File(...)):
         "chars": len(text),
         "chunks_indexed": len(chunks),
     }
+=======
+@app.post("/upload")
+async def upload_document(file: UploadFile = File(...)):
+    
+    file_location = f"documents/{file.filename}"
+    
+    with open(file_location, "wb") as f:
+        f.write(await file.read())
+    
+    text = load_pdf(file_location)
+    
+    return {"message": "Document uploaded", "chars": len(text)}
+>>>>>>> c56bc468bffac61b560bdb9ff89c97d9dde99892

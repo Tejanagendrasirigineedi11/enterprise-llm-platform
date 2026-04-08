@@ -14,8 +14,13 @@ spec:
     spec:
       containers:
         - name: api
+<<<<<<< HEAD
           image: tejanagendra/enterprise-llm:latest
           imagePullPolicy: Always
+=======
+          image: enterprise-llm:latest
+          imagePullPolicy: IfNotPresent
+>>>>>>> c56bc468bffac61b560bdb9ff89c97d9dde99892
           ports:
             - containerPort: 8000
           env:
