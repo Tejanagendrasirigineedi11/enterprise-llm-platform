@@ -109,6 +109,62 @@ docker-compose up --build
 
 ---
 
+## AWS ECS Deployment
+
+This project is production-deployed on **AWS ECS Fargate** using a rolling deployment strategy.
+
+### Prerequisites
+- AWS CLI configured (`aws configure`)
+- Docker installed
+- ECR repository created
+
+### 1. Authenticate Docker to ECR
+```bash
+aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin <account-id>.dkr.ecr.us-east-1.amazonaws.com
+```
+
+### 2. Build and push the image
+```bash
+docker build -t enterprise-llm .
+docker tag enterprise-llm:latest <account-id>.dkr.ecr.us-east-1.amazonaws.com/enterprise-llm:latest
+docker push <account-id>.dkr.ecr.us-east-1.amazonaws.com/enterprise-llm:latest
+```
+
+### 3. Deploy to ECS
+```bash
+aws ecs update-service \
+  --cluster enterprise-llm-cluster \
+  --service enterprise-llm-service \
+  --force-new-deployment \
+  --region us-east-1
+```
+
+### 4. Monitor deployment
+```bash
+aws ecs describe-services \
+  --cluster enterprise-llm-cluster \
+  --services enterprise-llm-service \
+  --region us-east-1 \
+  --query "services[0].deployments"
+```
+
+### 5. Check logs
+```bash
+aws logs tail /ecs/enterprise-llm --region us-east-1
+```
+
+### AWS Resources Used
+| Resource | Name |
+|----------|------|
+| ECS Cluster | enterprise-llm-cluster |
+| ECS Service | enterprise-llm-service |
+| ECR Repository | enterprise-llm |
+| CloudWatch Log Group | /ecs/enterprise-llm |
+
+> **Note:** `python-multipart` is required in `requirements.txt` for FastAPI file upload (`UploadFile`) to work. Without it the container will crash on startup.
+
+---
+
 ## Kubernetes
 
 ```bash
