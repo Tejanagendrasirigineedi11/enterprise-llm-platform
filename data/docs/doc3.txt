@@ -1,0 +1,7 @@
+MLOps (Machine Learning Operations) is the practice of streamlining the deployment, monitoring, versioning, and governance of machine learning models in production environments. It combines DevOps principles with machine learning to automate and improve the quality of ML workflows.
+
+Key components of MLOps include: model training pipelines, experiment tracking (using tools like MLflow or Weights and Biases), model versioning and registry, automated CI/CD for ML models, model serving infrastructure, and monitoring for data drift and model degradation.
+
+Evaluation and observability are critical in production AI systems. Teams use metrics such as accuracy, F1 score, BLEU score (for text), ROUGE score (for summarization), and latency to measure model performance. Monitoring tools alert teams when model performance drops below acceptable thresholds.
+
+Popular MLOps tools and platforms include: MLflow for experiment tracking, Kubeflow for ML pipelines on Kubernetes, Amazon SageMaker for end-to-end ML on AWS, Google Vertex AI, Azure ML, and Hugging Face for model hosting and deployment. Governance in MLOps covers model explainability, bias detection, and regulatory compliance such as GDPR and the EU AI Act.

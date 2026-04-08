@@ -1,0 +1,7 @@
+Retrieval-Augmented Generation (RAG) is an AI framework that enhances the accuracy and reliability of large language models (LLMs) by retrieving relevant information from an external knowledge base before generating a response.
+
+How RAG works: When a user asks a question, the RAG system first converts the question into a vector embedding. It then searches a vector database (such as FAISS, Pinecone, or Chroma) for the most semantically similar document chunks. These retrieved chunks are injected into the LLM prompt as context, allowing the model to generate a grounded, factual answer instead of relying solely on its training data.
+
+Benefits of RAG include reduced hallucinations, up-to-date knowledge without retraining, better domain-specific accuracy, and the ability to cite sources. RAG is widely used in enterprise question-answering systems, customer support chatbots, legal document analysis, and medical information retrieval.
+
+RAG systems typically consist of a document loader, a text splitter, an embedding model, a vector store, a retriever, and an LLM for generation. Popular embedding models include sentence-transformers all-MiniLM-L6-v2, OpenAI text-embedding-ada-002, and Google text-embedding-gecko.
